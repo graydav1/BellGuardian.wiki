@@ -1,6 +1,58 @@
-When you send data to the controller, it expects a specific format
+# XML format
+
+The BellMinder schedule files are just regular XML. Here's an example plan:
+
+```xml
+<MinderFile>
+    <MinderVersion>1.0</MinderVersion>
+    <Year>2023</Year>
+    <DaylightStartDate>1/10/2023</DaylightStartDate> <!-- D/M/Y -->
+    <DaylightStartTime>2:00:00 AM</DaylightStartTime>
+    <DaylightEndDate>2/04/2023</DaylightEndDate>
+    <DaylightEndTime>3:00:00 AM</DaylightEndTime>
+    <SavedDateTime>6/02/2023 3:10:39 PM</SavedDateTime> <!-- When this plan was last saved -->
+    <RingPlan>
+        <PlanName>No Time Set</PlanName>
+        <PlanColour>16777215</PlanColour> <!-- The integer version of the hex colour (e.g. Red = FF0000 = 16711680) -->
+        <PlanNumber>1</PlanNumber> 
+        <RingTime>
+            <TimeHH>0</TimeHH> <!-- 24 hour time, so 13 = 1pm -->
+            <TimeMM>0</TimeMM>
+            <TimeSS>0</TimeSS>
+            <TimeAMPM>0</TimeAMPM> <!-- Not actually used -->
+            <Duration>0</Duration> <!-- How long to ring the bell for, in seconds -->
+            <Key>Ring 1</Key> <!-- The name of the bell. Only used in the XML and isn't displayed on the box or on the software -->
+        </RingTime>
+        <RingTime>
+            <TimeHH>0</TimeHH>
+            <TimeMM>0</TimeMM>
+            <TimeSS>0</TimeSS>
+            <TimeAMPM>0</TimeAMPM>
+            <Duration>0</Duration>
+            <Key>Ring 2</Key>
+        </RingTime>
+        <!-- Repeat for each RingTime you want -->
+    </RingPlan>
+    <!-- Repeat for each RingPlan you want -->
+    <Day>
+      <DayDate>2023/Feb/02</DayDate> <!-- 4 digit year, three letter month (e.g. Jan Feb Mar etc.), 2 digit day (zero padded) -->
+      <Plan>2</Plan> <!-- Which ring plan to use. 1 = No time set -->
+      <AltPlan>2</AltPlan> <!-- If you put the Bellminder into Alternate Plan mode (using the button on the device), this plan will ring instead -->
+    </Day>
+    <Day>
+      <DayDate>2023/Feb/03</DayDate>
+      <Plan>2</Plan>
+      <AltPlan>2</AltPlan>
+    </Day>  
+    <!-- Repeat for each day you want. Skipping a day = Plan 1 (No Time Set) is used -->
+</MinderFile>
+```
+
+Make sure you read the section below on data format to understand that you still need to send 15 ring plans / 40 ring times per plan, even if your XML skips those.
 
 # Data format
+
+When you send data to the controller via RS232, it expects a specific format
 
 ## Magic Bytes
 
