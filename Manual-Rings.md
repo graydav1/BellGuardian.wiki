@@ -16,7 +16,7 @@ This command will set the manual ring times on the controller. It's shared betwe
 1B 55 05 02 5A 02 02 - 1 byte PTI Ring Duration, 2 bytes of PTI pause, 1 byte of CrazyMan ring duration, 1 byte of CrazyMan ring pause
 ```
 
-NOTE: When sending the plan to the controller, you the ID byte is `1B 45`, but when manually triggering the ring times, it's `1B 55`. I don't know what the difference is.
+NOTE: When sending the plan to the controller, the ID byte is `1B 45`, but when manually triggering the ring times, it's `1B 55`. I don't know what the difference is.
 
 # Continuous Ring
 
