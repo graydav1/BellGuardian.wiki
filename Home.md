@@ -1,1 +1,1 @@
-Welcome to the BellGuardian wiki!
+Welcome to the BellGuardian wiki! Please use the links on the right-hand side to learn more about the BellMinder software and hardware.
