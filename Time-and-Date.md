@@ -49,7 +49,7 @@ Time is 8:00:00am on the 1st of January 2023, or `230101-080000`
 
 # Set Date Format
 
-This affects how the date is displayed on the controller. Data is still sent to the controller the same regardless of format.
+This affects how the date is *displayed* on the controller. You still need to send data as described in this documentation (e.g. `HHmmSSYYMMDD` for setting date / time)
 
 ## US Date format
 
@@ -69,7 +69,7 @@ This sets the controller to use the "Australian" style format, DD/MM/YYYY
 
 # Set Time Format
 
-This affects how the time is displayed on the controller. Data is still sent to the controller in 24 hour mode regardless of format.
+This affects how the time is *displayed* on the controller. Data is still sent to the controller in 24 hour mode regardless of format.
 
 ## 24 hour mode
 
